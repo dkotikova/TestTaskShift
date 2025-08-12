@@ -46,6 +46,14 @@ class AuthViewController: UIViewController {
     lazy var birthdayTextField: UITextField = {
         let textField = AuthViewController.makeTextField(placeholder: "Дата рождения")
         textField.keyboardType = .numbersAndPunctuation
+        
+        let picker = UIDatePicker()
+        picker.datePickerMode = .date
+        picker.preferredDatePickerStyle = .wheels
+        picker.date = Date()
+        picker.addTarget(self, action: #selector(dateChanged), for: .valueChanged)
+        
+        textField.inputView = picker
         return textField
     }()
     
@@ -89,6 +97,12 @@ class AuthViewController: UIViewController {
         textField.backgroundColor = .systemGray6
         textField.translatesAutoresizingMaskIntoConstraints = false
         return textField
+    }
+    
+    @objc private func dateChanged(_ sender: UIDatePicker) {
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateStyle = .medium
+        birthdayTextField.text = dateFormatter.string(from: sender.date)
     }
     
     // MARK: - Navigation

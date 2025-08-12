@@ -30,23 +30,9 @@ class AuthViewController: UIViewController {
         return label
     }()
     
-    lazy var nameTextField: UITextField = {
-        let textField = UITextField()
-        textField.placeholder = "Имя"
-        textField.borderStyle = .roundedRect
-        textField.backgroundColor = .systemGray6
-        textField.translatesAutoresizingMaskIntoConstraints = false
-        return textField
-    }()
-        
-    lazy var lastNameTextField: UITextField = {
-        let textField = UITextField()
-        textField.placeholder = "Фамилия"
-        textField.borderStyle = .roundedRect
-        textField.backgroundColor = .systemGray6
-        textField.translatesAutoresizingMaskIntoConstraints = false
-        return textField
-    }()
+    lazy var nameTextField = AuthViewController.makeTextField(placeholder: "Имя")
+    
+    lazy var lastNameTextField = AuthViewController.makeTextField(placeholder: "Фамилия")
     
     lazy var nameHintLabel: UILabel = {
         let label = UILabel()
@@ -58,31 +44,20 @@ class AuthViewController: UIViewController {
     }()
     
     lazy var birthdayTextField: UITextField = {
-        let textField = UITextField()
-        textField.placeholder = "Дата рождения"
-        textField.borderStyle = .roundedRect
-        textField.backgroundColor = .systemGray6
-        textField.translatesAutoresizingMaskIntoConstraints = false
+        let textField = AuthViewController.makeTextField(placeholder: "Дата рождения")
+        textField.keyboardType = .numbersAndPunctuation
         return textField
     }()
     
     lazy var passwordTextField: UITextField = {
-        let textField = UITextField()
-        textField.placeholder = "Пароль"
-        textField.borderStyle = .roundedRect
-        textField.backgroundColor = .systemGray6
+        let textField = AuthViewController.makeTextField(placeholder: "Пароль")
         textField.isSecureTextEntry = true
-        textField.translatesAutoresizingMaskIntoConstraints = false
         return textField
     }()
     
     lazy var confirmPasswordTextField: UITextField = {
-        let textField = UITextField()
-        textField.placeholder = "Повторите пароль"
-        textField.borderStyle = .roundedRect
-        textField.backgroundColor = .systemGray6
+        let textField = AuthViewController.makeTextField(placeholder: "Повторите пароль")
         textField.isSecureTextEntry = true
-        textField.translatesAutoresizingMaskIntoConstraints = false
         return textField
     }()
     
@@ -106,7 +81,15 @@ class AuthViewController: UIViewController {
     }()
     
     // MARK: - Methods
-
+    private static func makeTextField (placeholder: String) -> UITextField {
+        let textField = UITextField()
+        textField.placeholder = placeholder
+        textField.borderStyle = .roundedRect
+        textField.layer.cornerRadius = 8
+        textField.backgroundColor = .systemGray6
+        textField.translatesAutoresizingMaskIntoConstraints = false
+        return textField
+    }
     
     // MARK: - Navigation
     

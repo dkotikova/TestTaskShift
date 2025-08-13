@@ -152,6 +152,7 @@ class AuthViewController: UIViewController, UITextFieldDelegate, AuthViewProtoco
         lastNameTextField.addTarget(self, action: #selector(lastNameChanged), for: .editingChanged)
         passwordTextField.addTarget(self, action: #selector(passwordChanged), for: .editingChanged)
         confirmPasswordTextField.addTarget(self, action: #selector(confirmPasswordChanged), for: .editingChanged)
+        registerButton.addTarget(self, action: #selector(registerButtonTapped), for: .touchUpInside)
     }
     
     @objc private func nameChanged() {
@@ -170,7 +171,14 @@ class AuthViewController: UIViewController, UITextFieldDelegate, AuthViewProtoco
     }
     
     // MARK: - Navigation
+    @objc private func registerButtonTapped() {
+        presenter.didTapRegisterButton()
+    }
     
+    func navigateToMain() {
+        let mainVC = MainViewController()
+        navigationController?.setViewControllers([mainVC], animated: true)
+    }
     
 }
 

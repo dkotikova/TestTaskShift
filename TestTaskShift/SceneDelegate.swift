@@ -18,9 +18,11 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         window = UIWindow(windowScene: windowScene)
         
         let authVC = AuthViewController()
-        let navController = UINavigationController(rootViewController: authVC)
-        window?.rootViewController = navController
+        let mainVC = MainViewController()
         
+        let navController = UINavigationController(rootViewController: authVC)
+//        window?.rootViewController = navController
+        window?.rootViewController = mainVC
         window?.makeKeyAndVisible()
         
     }

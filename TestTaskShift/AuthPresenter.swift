@@ -9,6 +9,7 @@ import Foundation
 
 protocol AuthViewProtocol: AnyObject {
     func regiserButtonEnabled(_ isEnable: Bool)
+    func navigateToMain()
 }
 
 final class AuthPresenter {
@@ -38,6 +39,9 @@ final class AuthPresenter {
         validateForm()
     }
     
+    func didTapRegisterButton() {
+        view?.navigateToMain()
+    }
     
     private func isPasswordValid(_ password: String) -> Bool {
         let passwordRegex = "^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z\\d]{8,}$"

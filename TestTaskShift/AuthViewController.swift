@@ -8,13 +8,15 @@
 import SnapKit
 import UIKit
 
-class AuthViewController: UIViewController {
+class AuthViewController: UIViewController, UITextFieldDelegate {
     
     override func viewDidLoad() {
         super.viewDidLoad()
         
         setupViews()
         setupConstraints()
+        dismissKeyboardOnTap()
+        setupDelegates()
         // Do any additional setup after loading the view.
     }
     
@@ -45,7 +47,6 @@ class AuthViewController: UIViewController {
     
     lazy var birthdayTextField: UITextField = {
         let textField = AuthViewController.makeTextField(placeholder: "Дата рождения")
-        textField.keyboardType = .numbersAndPunctuation
         
         let picker = UIDatePicker()
         picker.datePickerMode = .date
@@ -103,6 +104,38 @@ class AuthViewController: UIViewController {
         let dateFormatter = DateFormatter()
         dateFormatter.dateStyle = .medium
         birthdayTextField.text = dateFormatter.string(from: sender.date)
+    }
+    
+    @objc private func dismissKeyboard() {
+        view.endEditing(true)
+    }
+    
+    private func dismissKeyboardOnTap() {
+        let tap = UITapGestureRecognizer(target: self, action: #selector(dismissKeyboard))
+        tap.cancelsTouchesInView = false
+        view.addGestureRecognizer(tap)
+    }
+    
+    private func setupDelegates () {
+        [nameTextField, lastNameTextField, birthdayTextField, passwordTextField, confirmPasswordTextField].forEach {
+            $0.delegate = self
+        }
+    }
+    
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        switch textField {
+        case nameTextField:
+            lastNameTextField.becomeFirstResponder()
+        case lastNameTextField:
+            birthdayTextField.becomeFirstResponder()
+        case birthdayTextField:
+            passwordTextField.becomeFirstResponder()
+        case passwordTextField:
+            confirmPasswordTextField.becomeFirstResponder()
+        default:
+            confirmPasswordTextField.resignFirstResponder()
+        }
+        return true
     }
     
     // MARK: - Navigation

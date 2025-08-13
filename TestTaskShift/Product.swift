@@ -9,6 +9,6 @@ import Foundation
 
 struct Product: Codable {
     let id: Int
-    let name: String
+    let title: String
     let price: Double
 }

@@ -30,8 +30,8 @@ class MainViewController: UIViewController, MainViewProtocol {
         let tableView = UITableView()
         tableView.tableFooterView = UIView()
         tableView.rowHeight = UITableView.automaticDimension
-        tableView.register(UITableViewCell.self, forCellReuseIdentifier: "cell")
         tableView.estimatedRowHeight = 60
+        tableView.translatesAutoresizingMaskIntoConstraints = false
         return tableView
     }()
     
@@ -81,7 +81,9 @@ class MainViewController: UIViewController, MainViewProtocol {
 // MARK: - Setup Views and Constraints
 private extension MainViewController {
     func setupViews() {
+        tableView.register(CustomTableViewCell.self, forCellReuseIdentifier: "CustomCell")
         tableView.dataSource = self
+        
         view.addSubview(tableView)
         view.addSubview(greetingButton)
     }
@@ -97,7 +99,7 @@ private extension MainViewController {
         tableView.snp.makeConstraints { make in
             make.top.equalTo(view.safeAreaLayoutGuide).offset(Layout.verticalSpacing)
             make.leading.trailing.equalToSuperview().inset(Layout.horizontalInset)
-            make.bottom.equalTo(greetingButton.snp.top).offset(-Layout.verticalSpacing)
+            make.bottom.equalTo(greetingButton.snp.top).offset(-Layout.verticalSpacing * 2)
         }
         
         
@@ -110,11 +112,10 @@ extension MainViewController: UITableViewDataSource {
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCell(withIdentifier: "cell", for: indexPath)
+        let cell = tableView.dequeueReusableCell(withIdentifier: "CustomCell", for: indexPath) as! CustomTableViewCell
         let product = presenter.product(at: indexPath.row)
         
-        cell.textLabel?.text = product.title
-        cell.detailTextLabel?.text = String(product.price)
+        cell.configure(with: product)
         
         return cell
     }

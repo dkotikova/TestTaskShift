@@ -8,15 +8,20 @@
 import SnapKit
 import UIKit
 
-class AuthViewController: UIViewController, UITextFieldDelegate {
+class AuthViewController: UIViewController, UITextFieldDelegate, AuthViewProtocol {
+    
+    private var presenter: AuthPresenter!
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        presenter = AuthPresenter(view: self)
         
         setupViews()
         setupConstraints()
         dismissKeyboardOnTap()
         setupDelegates()
+        setupTargets()
         // Do any additional setup after loading the view.
     }
     
@@ -51,7 +56,7 @@ class AuthViewController: UIViewController, UITextFieldDelegate {
         let picker = UIDatePicker()
         picker.datePickerMode = .date
         picker.preferredDatePickerStyle = .wheels
-        picker.date = Date()
+        picker.maximumDate = Date()
         picker.addTarget(self, action: #selector(dateChanged), for: .valueChanged)
         
         textField.inputView = picker
@@ -72,7 +77,7 @@ class AuthViewController: UIViewController, UITextFieldDelegate {
     
     lazy var passwordHintLabel: UILabel = {
         let label = UILabel()
-        label.text = "Пароль должен содержать не менее 8 символов. Используйте латинские буквы и цифры"
+        label.text = "Пароль должен содержать не менее 8 символов. Используйте латинские буквы и как минимум одну цифру"
         label.numberOfLines = 0
         label.font = .systemFont(ofSize: 12)
         label.textColor = .secondaryLabel
@@ -103,7 +108,10 @@ class AuthViewController: UIViewController, UITextFieldDelegate {
     @objc private func dateChanged(_ sender: UIDatePicker) {
         let dateFormatter = DateFormatter()
         dateFormatter.dateStyle = .medium
-        birthdayTextField.text = dateFormatter.string(from: sender.date)
+        
+        let dateString = dateFormatter.string(from: sender.date)
+        birthdayTextField.text = dateString
+        presenter.updateBirthday(birthdayTextField.text)
     }
     
     @objc private func dismissKeyboard() {
@@ -136,6 +144,29 @@ class AuthViewController: UIViewController, UITextFieldDelegate {
             confirmPasswordTextField.resignFirstResponder()
         }
         return true
+    }
+    
+    // MARK: - AuthPresenter methods
+    private func setupTargets() {
+        nameTextField.addTarget(self, action: #selector(nameChanged), for: .editingChanged)
+        lastNameTextField.addTarget(self, action: #selector(lastNameChanged), for: .editingChanged)
+        passwordTextField.addTarget(self, action: #selector(passwordChanged), for: .editingChanged)
+        confirmPasswordTextField.addTarget(self, action: #selector(confirmPasswordChanged), for: .editingChanged)
+    }
+    
+    @objc private func nameChanged() {
+        presenter.updateName(nameTextField.text) }
+    @objc private func lastNameChanged() {
+        presenter.updateLastName(lastNameTextField.text) }
+    //        birthdayTextField перенесла в dateChanged!!! здесь не работает
+    @objc private func passwordChanged() {
+        presenter.updatePassword(passwordTextField.text) }
+    @objc private func confirmPasswordChanged() {
+        presenter.updateConfirmPassword(confirmPasswordTextField.text) }
+    
+    func regiserButtonEnabled(_ isEnabled: Bool) {
+        registerButton.isEnabled = isEnabled
+        registerButton.alpha = isEnabled ? 1.0 : 0.5
     }
     
     // MARK: - Navigation

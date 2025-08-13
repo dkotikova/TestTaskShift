@@ -8,22 +8,29 @@
 import SnapKit
 import UIKit
 
-class MainViewController: UIViewController {
+class MainViewController: UIViewController, MainViewProtocol {
+    
+    private var presenter: MainPresenterProtocol!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .white
         
+        presenter = MainPresenter(view: self)
+        
         setupViews()
         setupConstraints()
         setupTargets()
+        
+        presenter.viewDidLoad()
         // Do any additional setup after loading the view.
     }
     
     lazy var tableView: UITableView = {
         let tableView = UITableView()
-        tableView.register(UITableViewCell.self, forCellReuseIdentifier: "cell")
         tableView.tableFooterView = UIView()
         tableView.rowHeight = UITableView.automaticDimension
+        tableView.register(UITableViewCell.self, forCellReuseIdentifier: "cell")
         tableView.estimatedRowHeight = 60
         return tableView
     }()
@@ -38,13 +45,35 @@ class MainViewController: UIViewController {
         return button
     }()
     
-// MARK: - Methods
+    // MARK: - Methods
     @objc func greetingButtonTapped() {
-        print("Приветики")
+        presenter.didTapGreetingButton()
     }
     
     func setupTargets() {
         greetingButton.addTarget(self, action: #selector(greetingButtonTapped), for: .touchUpInside)
+    }
+    
+    func reloadData() {
+        tableView.reloadData()
+    }
+    
+    func showLoading(_ isLoading: Bool) {
+        print("идет загрузка \(isLoading)")
+    }
+    
+    func showError(_ message: String) {
+        print("Error: \(message)")
+    }
+    
+    func showGreeting(name: String) {
+        let alert = UIAlertController(
+            title: "Приветствие",
+            message: "Здравствуйте, \(name)",
+            preferredStyle: .alert)
+        
+        alert.addAction(.init(title: "ОК", style: .default))
+        present(alert, animated: true)
     }
     
 }
@@ -52,6 +81,7 @@ class MainViewController: UIViewController {
 // MARK: - Setup Views and Constraints
 private extension MainViewController {
     func setupViews() {
+        tableView.dataSource = self
         view.addSubview(tableView)
         view.addSubview(greetingButton)
     }
@@ -74,4 +104,19 @@ private extension MainViewController {
     }
 }
 
+extension MainViewController: UITableViewDataSource {
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return presenter.numberOfProducts()
+    }
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = tableView.dequeueReusableCell(withIdentifier: "cell", for: indexPath)
+        let product = presenter.product(at: indexPath.row)
+        
+        cell.textLabel?.text = product.title
+        cell.detailTextLabel?.text = String(product.price)
+        
+        return cell
+    }
+}
 

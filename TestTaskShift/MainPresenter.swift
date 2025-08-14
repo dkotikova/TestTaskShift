@@ -7,6 +7,7 @@
 
 import Foundation
 
+@MainActor
 protocol MainViewProtocol: AnyObject {
     func reloadData()
     func showLoading(_ isLoading: Bool)
@@ -14,6 +15,7 @@ protocol MainViewProtocol: AnyObject {
     func showGreeting(name: String)
 }
 
+@MainActor
 protocol MainPresenterProtocol: AnyObject {
     func viewDidLoad()
     func didTapGreetingButton()
@@ -21,6 +23,7 @@ protocol MainPresenterProtocol: AnyObject {
     func product(at index: Int) -> Product
 }
 
+@MainActor
 final class MainPresenter: MainPresenterProtocol {
     
     weak var view: MainViewProtocol?
@@ -29,25 +32,49 @@ final class MainPresenter: MainPresenterProtocol {
     init(view: MainViewProtocol) {
         self.view = view
     }
-        
-        func viewDidLoad() {
-            products = [
-                Product(id: 1, title: "Футболка", price: 111.11),
-                Product(id: 2, title: "Штаны", price: 22.22),
-                Product(id: 3, title: "Носки", price: 33.33)
-            ]
-            view?.reloadData()
+    
+    func viewDidLoad() {
+        Task {
+            await loadData()
+        }
+    }
+    
+    private func loadData() async {
+        guard let url = URL(string: "https://fakestoreapi.com/products") else {
+            view?.showError("Invalid URL")
+            print("Invalid URL")
+            return
         }
         
-        func didTapGreetingButton() {
-            view?.showGreeting(name: "Имя Фамилия")
+        view?.showLoading(true)
+        
+        do {
+            let (data, _) = try await URLSession.shared.data(from: url)
+            
+            if let decodedProducts = try? JSONDecoder().decode([Product].self, from: data) {
+                products = decodedProducts
+                
+                view?.showLoading(false)
+                view?.reloadData()
+                
+            }
+        } catch {
+            view?.showLoading(false)
+            view?.showError("Invalid Data: \(error.localizedDescription)")
+            print("Invalid Data")
         }
         
-        func numberOfProducts() -> Int {
-            return products.count
-        }
-        
-        func product(at index: Int) -> Product {
-            return products[index]
-        }
+    }
+    
+    func didTapGreetingButton() {
+        view?.showGreeting(name: "Имя Фамилия")
+    }
+    
+    func numberOfProducts() -> Int {
+        return products.count
+    }
+    
+    func product(at index: Int) -> Product {
+        return products[index]
+    }
 }

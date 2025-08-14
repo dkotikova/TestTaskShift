@@ -8,9 +8,17 @@
 import SnapKit
 import UIKit
 
+@MainActor
 class MainViewController: UIViewController, MainViewProtocol {
     
     private var presenter: MainPresenterProtocol!
+    
+    private lazy var activityIndicator: UIActivityIndicatorView = {
+        let activityIndicator = UIActivityIndicatorView(style: .large)
+        activityIndicator.hidesWhenStopped = true
+        activityIndicator.translatesAutoresizingMaskIntoConstraints = false
+        return activityIndicator
+    }()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -59,7 +67,11 @@ class MainViewController: UIViewController, MainViewProtocol {
     }
     
     func showLoading(_ isLoading: Bool) {
-        print("идет загрузка \(isLoading)")
+        if isLoading {
+            activityIndicator.startAnimating()
+        } else {
+            activityIndicator.stopAnimating()
+        }
     }
     
     func showError(_ message: String) {
@@ -86,6 +98,7 @@ private extension MainViewController {
         
         view.addSubview(tableView)
         view.addSubview(greetingButton)
+        view.addSubview(activityIndicator)
     }
     
     func setupConstraints() {
@@ -102,6 +115,9 @@ private extension MainViewController {
             make.bottom.equalTo(greetingButton.snp.top).offset(-Layout.verticalSpacing * 2)
         }
         
+        activityIndicator.snp.makeConstraints { make in
+            make.center.equalToSuperview()
+        }
         
     }
 }

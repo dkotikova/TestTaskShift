@@ -13,13 +13,6 @@ class MainViewController: UIViewController, MainViewProtocol {
     
     private var presenter: MainPresenterProtocol!
     
-    private lazy var activityIndicator: UIActivityIndicatorView = {
-        let activityIndicator = UIActivityIndicatorView(style: .large)
-        activityIndicator.hidesWhenStopped = true
-        activityIndicator.translatesAutoresizingMaskIntoConstraints = false
-        return activityIndicator
-    }()
-    
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .white
@@ -31,8 +24,15 @@ class MainViewController: UIViewController, MainViewProtocol {
         setupTargets()
         
         presenter.viewDidLoad()
-        // Do any additional setup after loading the view.
     }
+    
+// MARK: - UI
+    lazy var activityIndicator: UIActivityIndicatorView = {
+        let activityIndicator = UIActivityIndicatorView(style: .large)
+        activityIndicator.hidesWhenStopped = true
+        activityIndicator.translatesAutoresizingMaskIntoConstraints = false
+        return activityIndicator
+    }()
     
     lazy var tableView: UITableView = {
         let tableView = UITableView()
@@ -122,6 +122,7 @@ private extension MainViewController {
     }
 }
 
+// MARK: - UITableViewDataSource
 extension MainViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return presenter.numberOfProducts()

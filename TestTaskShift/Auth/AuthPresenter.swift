@@ -46,20 +46,32 @@ final class AuthPresenter {
         view?.navigateToMain()
     }
     
+    private func isNameValid(_ name: String) -> Bool {
+        let nameRegex = "^[a-zA-Zа-яА-ЯёЁ\\s\\-]{2,}$"
+        return NSPredicate(format: "SELF MATCHES %@", nameRegex).evaluate(with: name)
+    }
+    
+    private func isLastNameValid(_ lastName: String) -> Bool {
+        let nameRegex = "^[a-zA-Zа-яА-ЯёЁ\\s\\-]{2,}$"
+        return NSPredicate(format: "SELF MATCHES %@", nameRegex).evaluate(with: lastName)
+    }
+    
     private func isPasswordValid(_ password: String) -> Bool {
         let passwordRegex = "^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z\\d]{8,}$"
         return NSPredicate(format: "SELF MATCHES %@", passwordRegex).evaluate(with: password)
     }
     
     private func validateForm() {
-        let isNameValid = !model.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && model.name.count >= 2
-        let isLastNameValid = !model.lastName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && model.lastName.count >= 2
+        let name = model.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let lastName = model.lastName.trimmingCharacters(in: .whitespacesAndNewlines)
+        
+        let isNameValid = !name.isEmpty && isNameValid(name)
+        let isLastNameValid = !lastName.isEmpty && isLastNameValid(lastName)
         let isBirthdayValid = !model.birthday.isEmpty
         let isPasswordValid = isPasswordValid(model.password) && !model.password.isEmpty
         let isConfirmPasswordValid = model.password == model.confirmPassword && !model.confirmPassword.isEmpty
         
-        let allValid =
-        isNameValid
+        let allValid = isNameValid
         && isLastNameValid
         && isBirthdayValid
         && isPasswordValid

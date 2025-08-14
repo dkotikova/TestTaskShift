@@ -19,10 +19,10 @@ class AuthViewController: UIViewController, UITextFieldDelegate, AuthViewProtoco
         
         setupViews()
         setupConstraints()
-        dismissKeyboardOnTap()
         setupDelegates()
         setupTargets()
-        // Do any additional setup after loading the view.
+        
+        dismissKeyboardOnTap()
     }
     
     // MARK: - UI
@@ -43,7 +43,7 @@ class AuthViewController: UIViewController, UITextFieldDelegate, AuthViewProtoco
     
     lazy var nameHintLabel: UILabel = {
         let label = UILabel()
-        label.text = "Укажите имя и фамилию"
+        label.text = "Укажите имя и фамилию. Каждое поле должно содержать не менее 2 символов"
         label.numberOfLines = 0
         label.font = .systemFont(ofSize: 12)
         label.textColor = .secondaryLabel
@@ -159,7 +159,6 @@ class AuthViewController: UIViewController, UITextFieldDelegate, AuthViewProtoco
         presenter.updateName(nameTextField.text) }
     @objc private func lastNameChanged() {
         presenter.updateLastName(lastNameTextField.text) }
-    //        birthdayTextField перенесла в dateChanged!!! здесь не работает
     @objc private func passwordChanged() {
         presenter.updatePassword(passwordTextField.text) }
     @objc private func confirmPasswordChanged() {
@@ -210,13 +209,13 @@ private extension AuthViewController {
         }
         
         lastNameTextField.snp.makeConstraints { make in
-            make.top.equalTo(nameTextField.snp.bottom).offset(Layout.verticalSpacing)
+            make.top.equalTo(nameTextField.snp.bottom).offset(Layout.verticalSmallSpacing)
             make.leading.trailing.equalToSuperview().inset(Layout.horizontalInset)
             make.height.equalTo(Layout.fieldHeight)
         }
         
         nameHintLabel.snp.makeConstraints { make in
-            make.top.equalTo(lastNameTextField.snp.bottom).offset(Layout.verticalSpacing)
+            make.top.equalTo(lastNameTextField.snp.bottom).offset(Layout.verticalSmallSpacing)
             make.leading.trailing.equalToSuperview().inset(Layout.horizontalInset)
         }
         
@@ -233,13 +232,13 @@ private extension AuthViewController {
         }
         
         confirmPasswordTextField.snp.makeConstraints { make in
-            make.top.equalTo(passwordTextField.snp.bottom).offset(Layout.verticalSpacing)
+            make.top.equalTo(passwordTextField.snp.bottom).offset(Layout.verticalSmallSpacing)
             make.leading.trailing.equalToSuperview().inset(Layout.horizontalInset)
             make.height.equalTo(Layout.fieldHeight)
         }
         
         passwordHintLabel.snp.makeConstraints { make in
-            make.top.equalTo(confirmPasswordTextField.snp.bottom).offset(Layout.verticalSpacing)
+            make.top.equalTo(confirmPasswordTextField.snp.bottom).offset(Layout.verticalSmallSpacing)
             make.leading.trailing.equalToSuperview().inset(Layout.horizontalInset)
         }
         

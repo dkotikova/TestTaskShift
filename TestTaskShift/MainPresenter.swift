@@ -67,7 +67,8 @@ final class MainPresenter: MainPresenterProtocol {
     }
     
     func didTapGreetingButton() {
-        view?.showGreeting(name: "Имя Фамилия")
+        let name = StorageManager.shared.getUserName()
+        view?.showGreeting(name: name)
     }
     
     func numberOfProducts() -> Int {

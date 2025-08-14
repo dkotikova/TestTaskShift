@@ -17,12 +17,15 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let windowScene = (scene as? UIWindowScene) else { return }
         window = UIWindow(windowScene: windowScene)
         
-        let authVC = AuthViewController()
-        let mainVC = MainViewController()
         
-        let navController = UINavigationController(rootViewController: authVC)
-//        window?.rootViewController = navController
-        window?.rootViewController = mainVC
+        if StorageManager.shared.isRegistered() {
+            let mainVC = MainViewController()
+            window?.rootViewController = UINavigationController(rootViewController: mainVC)
+        } else {
+            let authVC = AuthViewController()
+            window?.rootViewController = UINavigationController(rootViewController: authVC)
+        }
+        
         window?.makeKeyAndVisible()
         
     }

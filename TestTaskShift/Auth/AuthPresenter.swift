@@ -41,6 +41,8 @@ final class AuthPresenter {
     
     func didTapRegisterButton() {
         StorageManager.shared.saveUserName(model.name)
+        StorageManager.shared.setIsRegistered(true)
+        
         view?.navigateToMain()
     }
     

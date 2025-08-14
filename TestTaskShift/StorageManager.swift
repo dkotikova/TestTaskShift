@@ -12,6 +12,7 @@ final class StorageManager {
     static let shared = StorageManager()
     private let defaults = UserDefaults.standard
     private let userNameKey = "userName"
+    private let isRegisteredKey = "isRegistered"
     
     private init() {}
     
@@ -21,6 +22,14 @@ final class StorageManager {
     
     func getUserName() -> String {
         return defaults.string(forKey: userNameKey) ?? "Неизвестный пользователь"
+    }
+    
+    func setIsRegistered(_ isRegistered: Bool) {
+        defaults.set(isRegistered, forKey: isRegisteredKey)
+    }
+    
+    func isRegistered() -> Bool {
+        return defaults.bool(forKey: isRegisteredKey)
     }
     
 }

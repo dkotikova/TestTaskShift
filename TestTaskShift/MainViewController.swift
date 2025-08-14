@@ -80,7 +80,7 @@ class MainViewController: UIViewController, MainViewProtocol {
     
     func showGreeting(name: String) {
         let alert = UIAlertController(
-            title: "Приветствие",
+            title: "Мы вас узнали",
             message: "Здравствуйте, \(name)",
             preferredStyle: .alert)
         
